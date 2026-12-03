@@ -1,0 +1,51 @@
+radio_dir: Y:\20260528-ljy010824
+task_type: 2.5D
+task_column: label
+auto__label_file:
+  - split_info\label-RND-0.csv
+  - split_info\label-RND-1.csv
+  - split_info\label-RND-2.csv
+  - split_info\label-RND-3.csv
+  - split_info\label-RND-4.csv 
+  - split_info\label-RND-5.csv
+  - split_info\label-RND-6.csv
+  - split_info\label-RND-7.csv
+  - split_info\label-RND-8.csv
+  - split_info\label-RND-9.csv 
+# label_file: split_info\label-RND-3.csv
+label_file: group.csv
+clinic_file: Y:\20260528-ljy010824\Clinical.csv
+survival_file: D:\20260528-ljy010824\Survival.csv
+
+ml_models:
+#   - LR
+#   - KNN
+  - RandomForest
+  - ExtraTrees
+  - XGBoost
+  - LightGBM
+  - SVM
+label_mapping: 
+  0: No
+  1: Yes
+extractor_settings: custom_settings\exampleME.yaml
+subsets: [train, val, test1, test2]
+train_subsets: [train, val, test2]
+modals: [T1C, T2]
+event_col: PFS
+duration_col: PFSTime
+summary_models: [Clinical, ClinicalMR, TransformerGuid, TransformerWoGuid]
+sel_model:
+  Clinical: XGBoost
+  Radiomics: RandomForest
+  Ensemble: max
+  DL25D: SVM
+  Transformer: Transformer
+  Combined: Nomo
+display.linestyle: [-]
+metric_spec: Cindex
+metric_spec_ids: 
+metric_spec_agg: mean
+save_dir: viz
+font.size: 12
+use_youden: True

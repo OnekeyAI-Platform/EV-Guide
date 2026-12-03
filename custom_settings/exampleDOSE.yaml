@@ -1,0 +1,77 @@
+# PyRadiomics parameter file for doseomics feature extraction from RT dose maps
+# Adapted from a CT radiomics template. Replace <version> with your PyRadiomics version.
+# ############################# Extracted using PyRadiomics version: <version> ######################################
+
+# Input image should be the 3D dose distribution converted from RTDOSE to NIfTI/MHA/NRRD.
+# Dose values should be kept in physical dose units. Recommended: Gy, not normalized CT-like intensity.
+# The mask should be the ROI used for extraction, e.g. oral cavity, oral mucosa, tongue, parotid, or PTV/OAR subregion.
+
+imageType:
+  Original: {}
+  # Optional filters. Use cautiously in doseomics because dose maps are smoother than CT images.
+  # Keep them only if your study design explicitly includes filtered dose texture features.
+  Wavelet: {}
+  LoG:
+    sigma: [1.0, 2.0, 3.0]
+  Gradient: {}
+
+featureClass:
+  # Shape features describe ROI geometry, not dose heterogeneity.
+  # Enable only if ROI morphology is part of your model; otherwise remove to avoid duplicate morphology features.
+  # shape:
+  firstorder:
+  glcm:
+    - 'Autocorrelation'
+    - 'JointAverage'
+    - 'ClusterProminence'
+    - 'ClusterShade'
+    - 'ClusterTendency'
+    - 'Contrast'
+    - 'Correlation'
+    - 'DifferenceAverage'
+    - 'DifferenceEntropy'
+    - 'DifferenceVariance'
+    - 'JointEnergy'
+    - 'JointEntropy'
+    - 'Imc1'
+    - 'Imc2'
+    - 'Idm'
+    - 'Idmn'
+    - 'Id'
+    - 'Idn'
+    - 'InverseVariance'
+    - 'MaximumProbability'
+    - 'SumEntropy'
+    - 'SumSquares'
+  glrlm:
+  glszm:
+  gldm:
+  ngtdm:
+
+setting:
+  # Dose maps are physical distributions, so do not apply CT-style z-score normalization.
+  normalize: false
+
+  # Resampling: keep one consistent resolution across all patients.
+  # Use a spacing close to the planning CT / dose grid. Common choices are [2,2,2] or [3,3,3].
+  # For dose maps, linear or B-spline interpolation is usually more appropriate than nearest-neighbor for the image.
+  interpolator: 'sitkBSpline'
+  resampledPixelSpacing: [1, 1, 1]
+  padDistance: 10
+
+  # Mask validation.
+  correctMask: true
+  minimumROIDimensions: 2
+  minimumROISize: 50
+
+  # Dose discretization.
+  # IMPORTANT: choose according to dose unit.
+  # If dose image is in Gy: binWidth 1 or 2 is a common starting point.
+  # If dose image is in cGy: use 100 or 200 instead.
+  binWidth: 1
+
+  # Do not use HU shift for dose images.
+  voxelArrayShift: 0
+
+  # Default label value. Also can be set in the batch CSV.
+  # label: 1
